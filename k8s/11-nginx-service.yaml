@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: flask-app
+  labels:
+    app: nginx
+spec:
+  type: LoadBalancer  # En Docker Desktop esto mapea a localhost
+  selector:
+    app: nginx
+    tier: frontend  # Selecciona los Pods de Nginx
+  ports:
+    - name: http
+      port: 80  # Puerto expuesto en localhost
+      targetPort: 80  # Puerto del contenedor Nginx
+      protocol: TCP
